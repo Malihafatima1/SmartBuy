@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartBuy – Buy Smarter | Best Amazon Product Reviews & Comparisons</title>
+
+  <!-- SEO -->
+  <meta name="description" content="SmartBuy helps you find the best Amazon products with expert reviews, comparisons, and buying guides. Buy smarter, not harder.">
+  <meta name="keywords" content="Amazon product reviews, best laptops, product comparison, buying guide">
+  <meta name="author" content="SmartBuy">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind & Font -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .fade-up { animation: fadeUp 0.8s ease forwards; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+<!-- ================= HEADER / NAV ================= -->
+<header class="bg-black text-white sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+    <h1 class="text-2xl font-extrabold tracking-wide">
+      <a href="index.html">SmartBuy</a>
+    </h1>
+
+    <nav class="space-x-6 text-sm font-medium">
+      <a href="index.html" class="hover:text-emerald-400">Home</a>
+      <a href="blog.html" class="hover:text-emerald-400">Blog</a>
+      <a href="comparison.html" class="hover:text-emerald-400">Comparisons</a>
+      <a href="about.html" class="hover:text-emerald-400">About</a>
+      <a href="contact.html" class="hover:text-emerald-400">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="bg-gradient-to-br from-black to-gray-900 text-white py-24">
+  <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+    <h2 class="text-5xl font-extrabold mb-6 leading-tight">
+      Buy Smarter With<br>
+      <span class="text-emerald-400">Expert Product Insights</span>
+    </h2>
+    <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+      SmartBuy compares prices, reviews, and features across Amazon and top platforms
+      to help you make confident buying decisions.
+    </p>
+  </div>
+</section>
+
+<!-- ================= SEARCH / FILTER ================= -->
+<section class="max-w-7xl mx-auto px-6 -mt-16">
+  <div class="bg-white shadow-2xl rounded-2xl p-8 grid grid-cols-1 md:grid-cols-4 gap-6 fade-up">
+
+    <select id="category" class="border rounded-xl p-4">
+      <option value="">Category</option>
+      <option>Laptop</option>
+      <option>Mobile</option>
+      <option>Headphones</option>
+    </select>
+
+    <select id="purpose" class="border rounded-xl p-4">
+      <option value="">Purpose</option>
+      <option>Student</option>
+      <option>Office</option>
+      <option>Gaming</option>
+      <option>Music</option>
+    </select>
+
+    <select id="budget" class="border rounded-xl p-4">
+      <option value="">Budget</option>
+      <option value="30000">Under ₹30,000</option>
+      <option value="60000">Under ₹60,000</option>
+      <option value="100000">Under ₹1,00,000</option>
+      <option value="150000">Under ₹1,50,000</option>
+    </select>
+
+    <button onclick="searchProducts()"
+      class="bg-black text-white rounded-xl px-6 py-4 font-semibold hover:bg-gray-800 transition">
+      Find Best Options
+    </button>
+  </div>
+</section>
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <h3 class="text-3xl font-bold mb-4">Top Recommendations</h3>
+  <p class="text-gray-600 mb-10 max-w-2xl">
+    Handpicked products based on performance, value, and real user feedback.
+  </p>
+
+  <div id="products" class="grid grid-cols-1 md:grid-cols-3 gap-10"></div>
+</section>
+
+<!-- ================= TRUST SECTION ================= -->
+<section class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-center">
+    <div>
+      <h4 class="text-xl font-bold mb-2">Unbiased Reviews</h4>
+      <p class="text-gray-600">We analyze specs, reviews, and value — not hype.</p>
+    </div>
+    <div>
+      <h4 class="text-xl font-bold mb-2">Price Comparisons</h4>
+      <p class="text-gray-600">Compare Amazon, Flipkart, Croma & more.</p>
+    </div>
+    <div>
+      <h4 class="text-xl font-bold mb-2">Buying Guides</h4>
+      <p class="text-gray-600">Clear advice for students, professionals & gamers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-black text-gray-400 py-10 text-center text-sm">
+  <p>© 2026 SmartBuy • Amazon Affiliate Disclosure • Buy Smarter</p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+const products = [
+  {
+    name: "Apple MacBook Air M2",
+    category: "Laptop",
+    purpose: "Office",
+    budget: 150000,
+    rating: 4.8,
+    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+    points: [
+      "Best for professionals & creators",
+      "18-hour battery life",
+      "Premium Apple ecosystem"
+    ],
+    platforms: [
+      {name:"Amazon", price:"₹1,14,999", link:"#?tag=smartbuy-21"},
+      {name:"Flipkart", price:"₹1,12,499", link:"#?tag=smartbuy-21"},
+      {name:"Croma", price:"₹1,15,000", link:"#?tag=smartbuy-21"}
+    ]
+  },
+  {
+    name: "Samsung Galaxy S23",
+    category: "Mobile",
+    purpose: "Office",
+    budget: 100000,
+    rating: 4.7,
+    image: "https://images.unsplash.com/photo-1678652197831-2d180705cd2c",
+    points: [
+      "Flagship camera quality",
+      "Powerful Snapdragon processor",
+      "Compact premium design"
+    ],
+    platforms: [
+      {name:"Amazon", price:"₹74,999", link:"#?tag=smartbuy-21"},
+      {name:"Flipkart", price:"₹72,999", link:"#?tag=smartbuy-21"},
+      {name:"Reliance Digital", price:"₹75,499", link:"#?tag=smartbuy-21"}
+    ]
+  },
+  {
+    name: "Sony WH-1000XM5",
+    category: "Headphones",
+    purpose: "Music",
+    budget: 60000,
+    rating: 4.9,
+    image: "https://images.unsplash.com/photo-1583394838336-acd977736f90",
+    points: [
+      "Industry-leading noise cancellation",
+      "Crystal-clear calls",
+      "30 hours battery life"
+    ],
+    platforms: [
+      {name:"Amazon", price:"₹34,990", link:"#?tag=smartbuy-21"},
+      {name:"Flipkart", price:"₹33,999", link:"#?tag=smartbuy-21"},
+      {name:"Croma", price:"₹35,000", link:"#?tag=smartbuy-21"}
+    ]
+  }
+];
+
+const productsDiv = document.getElementById("products");
+
+function searchProducts() {
+  const c = category.value;
+  const p = purpose.value;
+  const b = budget.value;
+
+  const filtered = products.filter(x =>
+    (!c || x.category === c) &&
+    (!p || x.purpose === p) &&
+    (!b || x.budget <= b)
+  );
+  render(filtered);
+}
+
+function render(list) {
+  productsDiv.innerHTML = "";
+  list.forEach(p => {
+    productsDiv.innerHTML += `
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-[1.03] transition">
+        <img src="${p.image}" class="h-56 w-full object-cover">
+        <div class="p-6">
+          <h4 class="text-xl font-bold mb-2">${p.name}</h4>
+          <p class="text-sm text-gray-600 mb-3">⭐ ${p.rating} / 5</p>
+          <ul class="text-sm mb-4 list-disc list-inside">
+            ${p.points.map(i=>`<li>${i}</li>`).join("")}
+          </ul>
+          ${p.platforms.map(pl=>`
+            <a href="${pl.link}" target="_blank"
+              class="flex justify-between border rounded-lg px-4 py-2 mb-2 hover:bg-gray-100">
+              <span>${pl.name}</span>
+              <span class="font-semibold">${pl.price}</span>
+            </a>`).join("")}
+        </div>
+      </div>`;
+  });
+}
+
+render(products);
+</script>
+
+</body>
+</html>
